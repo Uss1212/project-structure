@@ -45,7 +45,7 @@ src/
 │   ├── MyPage/         → /mypage 페이지
 │   ├── Community/      → /community 페이지 (게시글 목록)
 │   ├── CommunityDetail/→ /community/:id 페이지 (게시글 상세)
-│   ├── CommunityWrite/ → /community/write 페이지 (글쓰기)
+│   ├── CommunityWrite/ → /community/write 페이지 (글쓰기/수정)
 │   ├── CourseList/     → /courses 페이지 (코스 목록)
 │   ├── CourseDetail/   → /courses/:id 페이지 (코스 상세)
 │   ├── CreateCourse/   → /create 페이지 (코스 만들기)
@@ -128,6 +128,7 @@ src/
 | GET | `/` | 코스 목록 (정렬/지역 필터) |
 | GET | `/:courseNum` | 코스 상세 (장소, 리뷰 포함) |
 | POST | `/` | 코스 만들기 |
+| PUT | `/:courseNum` | 코스 수정 |
 | DELETE | `/:courseNum` | 코스 삭제 |
 | POST | `/upload-image` | 코스 커버 이미지 업로드 |
 | POST | `/:courseNum/like` | 좋아요 토글 |
@@ -136,6 +137,8 @@ src/
 | POST | `/:courseNum/comments` | 댓글 작성 |
 | DELETE | `/:courseNum/comments/:commentNum` | 댓글 삭제 |
 | POST | `/draft` | 임시저장 |
+| PUT | `/draft/:draftNum` | 임시저장 수정 |
+| DELETE | `/draft/:draftNum` | 임시저장 삭제 |
 | GET | `/drafts/:userNum` | 내 임시저장 목록 |
 - **DB 테이블:** `COURSES`, `COURSE_PLACE`, `COURSE_LIKE`, `COURSE_SCRAP`, `COURSE_COMMENT`, `DRAFT_COURSE`
 
@@ -157,11 +160,13 @@ src/
 | 메서드 | 경로 | 기능 |
 |---|---|---|
 | GET | `/` | 공지사항 목록 |
+| POST | `/` | 공지사항 작성 |
 | GET | `/:noticeNum` | 공지사항 상세 (이전글/다음글) |
 | GET | `/faq/list` | FAQ 목록 |
 | GET | `/question/list` | 문의 목록 |
 | GET | `/question/:questionNum` | 문의 상세 + 답변 |
 | POST | `/question` | 문의 작성 |
+| POST | `/question/:questionNum/answer` | 답변 작성 |
 - **DB 테이블:** `NOTICE`, `FAQ`, `QUESTION`, `ANSWER`
 
 #### event.js - 이벤트 (`/api/events`)
@@ -169,6 +174,8 @@ src/
 |---|---|---|
 | GET | `/` | 이벤트 목록 (상태/D-day 자동 계산) |
 | GET | `/:eventNum` | 이벤트 상세 |
+| POST | `/` | 이벤트 생성 |
+| DELETE | `/:eventNum` | 이벤트 삭제 |
 - **DB 테이블:** `EVENT`
 
 #### place.js - 장소/빵집 (`/api/places`)
@@ -178,6 +185,7 @@ src/
 | GET | `/tags` | 인기 메뉴 태그 |
 | GET | `/:placeNum` | 빵집 상세 (이미지, 리뷰, 메뉴, 코스) |
 | POST | `/:placeNum/reviews` | 리뷰 작성 |
+| POST | `/` | 장소 등록 |
 | DELETE | `/:placeNum/reviews/:reviewNum` | 리뷰 삭제 |
 - **DB 테이블:** `PLACES`, `PLACE_IMAGE`, `PLACE_CATEGORY`, `PLACE_REVIEW`, `PLACE_MENU`
 
