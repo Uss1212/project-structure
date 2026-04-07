@@ -27,6 +27,16 @@
 
 ## 2. 프론트엔드 구조 (`src/`)
 
+### 프로젝트 루트 파일
+| 파일 | 역할 |
+|---|---|
+| `index.html` | HTML 진입점 - Vite가 이 파일을 기반으로 앱을 빌드 |
+| `vite.config.js` | Vite 빌드 설정 |
+| `eslint.config.js` | ESLint 코드 규칙 설정 |
+| `vercel.json` | Vercel 배포 설정 |
+| `package.json` | 프론트엔드 의존성 및 스크립트 |
+| `public/` | 정적 파일 (favicon.svg, icons.svg, MarkerClustering.js) |
+
 ### 핵심 파일
 | 파일 | 역할 |
 |---|---|
@@ -85,6 +95,11 @@ src/
 │   ├── store.js        → 저장소 설정
 │   └── userSlice.js    → 로그인한 유저 정보 (어디서든 꺼내 쓸 수 있음)
 │
+├── assets/img/         → 이미지 파일
+│   ├── hero.png
+│   ├── react.svg
+│   └── vite.svg
+│
 ├── css/                → 전역 스타일
 │   ├── App.css
 │   └── index.css
@@ -114,6 +129,9 @@ src/
 | `index.js` | **서버 시작점** - Express 서버 생성, 라우터 연결, 포트 8080에서 실행 |
 | `db.js` | **DB 연결** - MySQL 연결 풀 설정. 모든 라우터가 이 파일을 가져다 씀 |
 | `firebase.js` | **이미지 업로드** - Firebase Storage에 이미지 올리고 URL 반환 |
+| `importPlaces.js` | 장소 데이터 일괄 임포트 스크립트 |
+| `ovenroad_dump.sql` | DB 전체 덤프 파일 |
+| `missing_tables.sql` | 누락 테이블 생성 SQL |
 
 ### API 라우터 (`routes/`)
 
