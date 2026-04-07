@@ -61,11 +61,25 @@ src/
 │   ├── Header/         → 모든 페이지 상단에 나오는 헤더
 │   ├── Footer/         → 모든 페이지 하단에 나오는 푸터
 │   ├── HeroBanner/     → 메인 페이지 지도 배너
+│   ├── HeroImage/      → 히어로 이미지
 │   ├── BreadBTI/       → 빵BTI 미니게임
+│   ├── BreadMap/       → 빵집 지도
 │   ├── TodayCourse/    → 오늘의 추천 코스 (캐러셀)
 │   ├── RegionCourse/   → 지역별 추천 코스
 │   ├── Notice/         → 메인 페이지 공지사항 섹션
-│   └── ... 등          → 총 22개
+│   ├── BottomBar/      → 하단 네비게이션 바
+│   ├── Celebration/    → 축하 효과
+│   ├── Comments/       → 댓글 컴포넌트
+│   ├── CourseInfo/     → 코스 정보 표시
+│   ├── CourseMap/      → 코스 지도
+│   ├── CourseSummaryCard/ → 코스 요약 카드
+│   ├── Description/    → 설명 섹션
+│   ├── MapPreview/     → 지도 미리보기
+│   ├── MosaicGrid/     → 모자이크 그리드 레이아웃
+│   ├── NextActions/    → 다음 행동 안내
+│   ├── ShareSection/   → 공유 기능
+│   ├── StatsPreview/   → 통계 미리보기
+│   └── TopSection/     → 상단 섹션
 │
 ├── store/              → Redux 전역 상태 관리
 │   ├── store.js        → 저장소 설정
