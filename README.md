@@ -40,7 +40,7 @@ src/
 │                         (로그인, 회원가입, 게시글 조회 등 모든 API 호출이 여기 있음)
 │
 ├── pages/              → 화면 단위 (URL 하나 = 파일 하나)
-│   ├── Login/          → /login 페이지
+│   ├── Login/          → /login 페이지 (NaverCallback.jsx, KakaoCallback.jsx 포함)
 │   ├── Signup/         → /signup 페이지
 │   ├── MyPage/         → /mypage 페이지
 │   ├── Community/      → /community 페이지 (게시글 목록)
@@ -65,7 +65,7 @@ src/
 │   ├── BreadBTI/       → 빵BTI 미니게임
 │   ├── BreadMap/       → 빵집 지도
 │   ├── TodayCourse/    → 오늘의 추천 코스 (캐러셀)
-│   ├── RegionCourse/   → 지역별 추천 코스
+│   ├── RegionCourse/   → Best 5 인기 빵집
 │   ├── Notice/         → 메인 페이지 공지사항 섹션
 │   ├── BottomBar/      → 하단 네비게이션 바
 │   ├── Celebration/    → 축하 효과
@@ -133,7 +133,15 @@ src/
 | PUT | `/:userNum/password` | 비밀번호 변경 |
 | DELETE | `/:userNum` | 회원탈퇴 |
 | GET | `/naver/login` | 네이버 소셜 로그인 |
+| GET | `/naver/callback` | 네이버 로그인 콜백 |
 | GET | `/kakao/login` | 카카오 소셜 로그인 |
+| GET | `/kakao/callback` | 카카오 로그인 콜백 |
+| DELETE | `/reviews/:reviewNum` | 리뷰 삭제 |
+| GET | `/:userNum/my-courses` | 내 코스 목록 |
+| GET | `/:userNum/my-reviews` | 내 리뷰 목록 |
+| GET | `/:userNum/liked-courses` | 좋아요한 코스 목록 |
+| GET | `/:userNum/scraped-courses` | 스크랩한 코스 목록 |
+| GET | `/:userNum/my-posts` | 내 게시글 목록 |
 - **DB 테이블:** `USER`
 
 #### course.js - 코스 관련 (`/api/courses`)
